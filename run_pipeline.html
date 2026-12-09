@@ -455,11 +455,11 @@ document.write(`
 <ul class="simple">
 <li><p>The default primer used in the scripts is designed for the V4 region of the 16S rRNA gene (515F/806R).</p></li>
 <li><p>This primer is relevant to the example dataset provided in the <code class="docutils literal notranslate"><span class="pre">test_data/</span></code> folder, as well as the sample SRR IDs mentioned in the scripts under both <code class="docutils literal notranslate"><span class="pre">paired_end/</span></code> and <code class="docutils literal notranslate"><span class="pre">single_end/</span></code> directories.</p></li>
-<li><p>BBDuk reads the primers from <code class="docutils literal notranslate"><span class="pre">primers.fa</span></code> file that the B1 script creates in each BioProject folder. To change them, edit the below line in the script:</p></li>
+<li><p>BBDuk reads the primers from <code class="docutils literal notranslate"><span class="pre">primers.fa</span></code> file that the B1 script creates in each BioProject folder. To change them, edit the below code section in the B1 script.</p></li>
+<li><p>Choose the classifier in <code class="docutils literal notranslate"><span class="pre">classifiers/</span></code> that matches your amplicon region, and set its path in the taxonomy rule of <code class="docutils literal notranslate"><span class="pre">B1_create_snakefile.sh</span></code>.</p></li>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define primers (IUPAC codes)</span>
 <span class="n">printf</span> <span class="s2">&quot;&gt;fwd\nTACHVGGGTWTCTAATCC\n&gt;rev\nGTGYCAGCMGCCGCGGTAA\n&quot;</span> <span class="o">&gt;</span> <span class="s2">&quot;$prj_folder/primers.fa&quot;</span>
 </pre></div>
-<li><p>Choose the classifier in <code class="docutils literal notranslate"><span class="pre">classifiers/</span></code> that matches your amplicon region, and set its path in the taxonomy rule of <code class="docutils literal notranslate"><span class="pre">B1_create_snakefile.sh</span></code>.</p></li>
 </ul>
 </div>
 </section>
