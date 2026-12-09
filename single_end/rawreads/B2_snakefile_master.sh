@@ -13,7 +13,7 @@ for prjna_folder in PRJNA*/; do
         cd "$prjna_folder"
         
         # Run Snakemake
-        snakemake -s Snakefile --cores 10
+        snakemake -s Snakefile --cores 4
         
         # Move back to the root folder
         cd ..
