@@ -6,16 +6,16 @@ for prj_folder in PRJNA*; do
     if [[ -d "$prj_folder" ]]; then
         echo -e "${CYAN}Processing $prj_folder...creating Snakefile in $prj_folder${RESET}"
 
-        samples=($(ls "$prj_folder"/*.fastq.gz | sed -E 's#.*/(SRR[0-9]+).*#\1#' | sort -u))
+        samples=($(ls "$prj_folder"/*.fastq.gz | sed -E 's#.*/([SED]RR[0-9]+).*#\1#' | sort -u))
         snakefile="$prj_folder/Snakefile"
 
         cat > "$snakefile" <<EOL
 samples = [$(printf '"%s", ' "${samples[@]}" | sed 's/, $//')]
 
-# Define primer
-forward_primer = "GTG[CT]CAGC[AC]GCCGCGGTAA"
-
 EOL
+
+        # BBDuk only expands IUPAC codes (copyundefined) for primers loaded from a file
+        printf ">fwd\nGTGYCAGCMGCCGCGGTAA\n" > "$prj_folder/primers.fa"
 
         cat >> "$snakefile" <<'EOL'
 
@@ -44,7 +44,7 @@ rule fastqc1:
     output:
         "qc_1/{sample}_fastqc.html"
     shell:
-        "mamba run -n qc fastqc {input.R1} --outdir qc_1/"
+        "conda run -n qc fastqc {input.R1} --outdir qc_1/"
 
 rule bbduk_adapter_qual:
     input:
@@ -53,7 +53,7 @@ rule bbduk_adapter_qual:
     output:
         "trim/{sample}_trim.fastq.gz"
     shell:
-        "mamba run -n qc bbduk.sh in={input.f} out={output} \
+        "conda run -n qc bbduk.sh in={input.f} out={output} \
         ref={input.adapters} ktrim=r k=23 qtrim=rl trimq=20 mink=11 hdist=1"
 
 rule bbduk_primer_removal:
@@ -61,14 +61,14 @@ rule bbduk_primer_removal:
         f = "trim/{sample}_trim.fastq.gz"
     output:
         "trim/{sample}.fastq.gz"
-    params:
-        forward_primer = forward_primer
     shell:
-        "mamba run -n qc bbduk.sh in={input.f} out={output} \
-         literal={params.forward_primer} copyundefined k=16 mink=7 \
+        "conda run -n qc bbduk.sh in={input.f} out={output} \
+         ref=primers.fa copyundefined k=16 mink=7 \
          ktrim=l hdist=1 ignorejunk"
 
 rule create_manifest:
+    input:
+        expand("trim/{sample}.fastq.gz", sample=samples)
     output:
         "manifest.tsv"
     run:
@@ -83,7 +83,7 @@ rule import_qza:
     output:
         "demux.qza"
     shell:
-        "mamba run -n qiime2 qiime tools import --type 'SampleData[SequencesWithQuality]' \
+        "conda run -n qiime2 qiime tools import --type 'SampleData[SequencesWithQuality]' \
         --input-path {input} --output-path {output} --input-format SingleEndFastqManifestPhred33V2"
 
 rule summarize_demux:
@@ -92,7 +92,7 @@ rule summarize_demux:
     output:
         "demux.qzv"
     shell:
-        "mamba run -n qiime2 qiime demux summarize --i-data {input} --o-visualization {output}"
+        "conda run -n qiime2 qiime demux summarize --i-data {input} --o-visualization {output}"
 
 rule dada2:
     input:
@@ -102,8 +102,8 @@ rule dada2:
         "feature_table.qza",
         "dada2_stats.qza"
     shell:
-        "mamba run -n qiime2 qiime dada2 denoise-single --i-demultiplexed-seqs {input} \
-        --p-trunc-len 0 --p-n-threads 20 \
+        "conda run -n qiime2 qiime dada2 denoise-single --i-demultiplexed-seqs {input} \
+        --p-trunc-len 0 --p-n-threads 4 \
         --o-representative-sequences {output[0]} \
         --o-table {output[1]} --o-denoising-stats {output[2]}"
 
@@ -113,7 +113,7 @@ rule summary_table_dada2:
     output:
         "table.qzv"
     shell:
-        "mamba run -n qiime2 qiime feature-table summarize --i-table {input} --o-visualization {output}"
+        "conda run -n qiime2 qiime feature-table summarize --i-table {input} --o-visualization {output}"
 
 rule summary_repseq_dada2:
     input:
@@ -121,7 +121,7 @@ rule summary_repseq_dada2:
     output:
         "repseqs.qzv"
     shell:
-        "mamba run -n qiime2 qiime feature-table tabulate-seqs --i-data {input} --o-visualization {output}"
+        "conda run -n qiime2 qiime feature-table tabulate-seqs --i-data {input} --o-visualization {output}"
 
 rule phylogeny:
     input:
@@ -132,7 +132,7 @@ rule phylogeny:
         tree="unrooted-tree.qza",
         rooted_tree="rooted_tree.qza"
     shell:
-        "mamba run -n qiime2 qiime phylogeny align-to-tree-mafft-fasttree \
+        "conda run -n qiime2 qiime phylogeny align-to-tree-mafft-fasttree \
             --i-sequences {input} \
             --o-alignment {output.alignment} \
             --o-masked-alignment {output.masked_alignment} \
@@ -146,11 +146,11 @@ rule taxonomy:
     output:
         "taxonomy.qza"
     shell:
-        "mamba run -n qiime2 qiime feature-classifier classify-sklearn \
+        "conda run -n qiime2 qiime feature-classifier classify-sklearn \
         --i-classifier {input.classifier} \
         --i-reads {input.repseqs} \
         --o-classification {output} \
-        --p-n-jobs 8"
+        --p-n-jobs 4"
 
 rule tabulate_taxonomy:
     input:
@@ -158,7 +158,7 @@ rule tabulate_taxonomy:
     output:
         "taxonomy.qzv"
     shell:
-        "mamba run -n qiime2 qiime metadata tabulate \
+        "conda run -n qiime2 qiime metadata tabulate \
         --m-input-file {input} \
         --o-visualization {output}"
 EOL
