@@ -33,7 +33,7 @@ rule fastqc1:
 
 rule bbduk_adapter_qual:
     input:
-        adapters = "../../../adapters.fa",
+        adapters = "../adapters.fa",
         f = "{sample}_1.fastq.gz",
         r = "{sample}_2.fastq.gz"
     output:
