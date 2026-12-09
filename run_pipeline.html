@@ -458,9 +458,9 @@ document.write(`
 <li><p>BBDuk reads the primers from <code class="docutils literal notranslate"><span class="pre">primers.fa</span></code> file that the B1 script creates in each BioProject folder. To change them, edit the below line in the script:</p></li>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define primers (IUPAC codes)</span>
 <span class="n">printf</span> <span class="s2">&quot;&gt;fwd\nTACHVGGGTWTCTAATCC\n&gt;rev\nGTGYCAGCMGCCGCGGTAA\n&quot;</span> <span class="o">&gt;</span> <span class="s2">&quot;$prj_folder/primers.fa&quot;</span>
+</pre></div>
 <li><p>Choose the classifier in <code class="docutils literal notranslate"><span class="pre">classifiers/</span></code> that matches your amplicon region, and set its path in the taxonomy rule of <code class="docutils literal notranslate"><span class="pre">B1_create_snakefile.sh</span></code>.</p></li>
 </ul>
-</pre></div>
 </div>
 </section>
 <section id="step-3-make-the-scripts-executable">
