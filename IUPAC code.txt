@@ -1,0 +1,15 @@
+Each bracket of bases maps to one IUPAC letter. The order inside the brackets doesn't matter, so `[TC]` is also Y.
+
+| Brackets | IUPAC |
+|---|---|
+| [AG] | R |
+| [CT] | Y |
+| [CG] | S |
+| [AT] | W |
+| [GT] | K |
+| [AC] | M |
+| [CGT] | B |
+| [AGT] | D |
+| [ACT] | H |
+| [ACG] | V |
+| [ACGT] | N |
