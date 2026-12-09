@@ -1,8 +1,8 @@
 samples = ["SRR13686819"]
 
 # Define primers
-forward_primer = "TAC[ACT][ACG]GGGT[AT]TCTAATCC"
-reverse_primer = "GTG[CT]CAGC[AC]GCCGCGGTAA"
+#forward_primer = "TACHVGGGTWTCTAATCC"
+#reverse_primer = "GTGYCAGCMGCCGCGGTAA"
 
 
 rule all:
