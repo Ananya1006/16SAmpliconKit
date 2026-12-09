@@ -20,10 +20,6 @@ conda init bash
 # Refresh shell
 source ~/.bashrc
 
-# Installing Mamba...
-echo -e "${CYAN}Installing Mamba from conda-forge...${RESET}"
-conda install -y -c conda-forge mamba
-
 # Set up .condarc
 echo -e "${CYAN}Setting up .condarc with conda-forge and bioconda...${RESET}"
 cat <<EOF > ~/.condarc
@@ -34,19 +30,16 @@ channels:
 channel_priority: strict
 EOF
 
-mamba shell init
-
 echo -e "${CYAN}Done!${RESET}"
 echo -e "${CYAN}Setting up environments...${RESET}"
 
 # Creating environment for sra-tools...
 echo -e "${CYAN}Creating environment sra for sra-tools...${RESET}"
-#conda create -n sra -y sra-tools
-mamba create -n sra -c bioconda -c conda-forge -y sra-tools=3.2.1
+conda create -n sra -c bioconda -c conda-forge -y sra-tools=3.2.1
 
 # Creating environment for QC tools...
 echo -e "${CYAN}Creating environment qc for data quality check...${RESET}"
-mamba create -n qc -y fastqc multiqc bbmap trimmomatic
+conda create -n qc -y fastqc multiqc bbmap trimmomatic
 
 # Creating environment for QIIME2...
 echo -e "${CYAN}Creating environment qiime2 for amplicon data analysis...${RESET}"
@@ -59,5 +52,5 @@ conda create -n snakemake_env python=3.10 -y
 conda install -n snakemake_env -c conda-forge snakemake -y
 
 echo -e "${CYAN}Setup complete!${RESET}"
-echo -e "${CYAN}Activate an environment using: mamba activate env_name${RESET}"
-echo -e "${CYAN}Deactivate with: mamba deactivate${RESET}"
+echo -e "${CYAN}Activate an environment using: conda activate env_name${RESET}"
+echo -e "${CYAN}Deactivate with: conda deactivate${RESET}"
