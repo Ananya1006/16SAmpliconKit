@@ -14,20 +14,6 @@ rule all:
         "unrooted-tree.qza", "rooted_tree.qza", 
 	"taxonomy.qza", "taxonomy.qzv"
 
-rule all:
-    input:
-        expand("qc_1/{sample}_1_fastqc.html", sample = samples),
-        expand("qc_1/{sample}_2_fastqc.html", sample = samples),
-        expand("trim/{sample}_1.fastq.gz", sample = samples),
-        expand("trim/{sample}_2.fastq.gz", sample = samples),
-        "demux.qza", "demux.qzv", "repseqs.qza",
-        "feature_table.qza", "dada2_stats.qza",
-        "table.qzv", "repseqs.qzv", 
-	"rooted_tree.qza", "aligned-rep-seqs.qza", 
-	"masked-aligned-rep-seqs.qza",
-        "unrooted-tree.qza", "rooted_tree.qza", 
-	"taxonomy.qza", "taxonomy.qzv"
-
 rule create_qc1_directory:
     output:
         directory("qc_1")
