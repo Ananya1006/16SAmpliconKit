@@ -449,6 +449,7 @@ document.write(`
 <p>You need to specify the BioProject ID starting with “PRJNA” and sample IDs with “SRR” in the fetch script. Edit the <code class="docutils literal notranslate"><span class="pre">A2_fetch_paired_data.sh</span></code> or <code class="docutils literal notranslate"><span class="pre">A2_fetch_singlend_data.sh</span></code> file to include your BioProject IDs and corresponding SRR IDs, using any text editors like nano or vim, or notepad.</p>
 <p>(You can add multiple BioProjects and samples of same hypervariable region)</p>
 <p>Here’s an example of how to define the BioProject and SRR IDs:</p>
+<p>**Supported sample IDs (SRA, ENA or DDBJ run):** FASTQ file names must start with an SRR, ERR or DRR run accession, for example `DRR065904.fastq.gz`.</p>  
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define associative array with BioProjects and SRR IDs : </span>
 <span class="n">Example</span> <span class="o">--&gt;</span> <span class="p">[</span><span class="s2">&quot;BioprojectID_samplesno.&quot;</span><span class="p">]</span><span class="o">=</span><span class="s2">&quot;SRRID1 SRRID2 .....&quot;</span>
 <span class="n">BIOPROJECTS</span><span class="o">=</span><span class="p">(</span>
